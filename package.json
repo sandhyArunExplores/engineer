@@ -1,0 +1,63 @@
+{
+  "name": "engineer",
+  "displayName": "Engineer",
+  "description": "Engineering context and workflow guidance for GitHub Copilot Chat.",
+  "version": "0.1.0",
+  "publisher": "sandhyArunExplores",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sandhyArunExplores/engineer.git"
+  },
+  "files": [
+    "out",
+    "README.md",
+    "LICENSE",
+    "package.json",
+    "schemas"
+  ],
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Chat"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "jsonValidation": [
+      {
+        "fileMatch": "**/.engineer/review-policy.json",
+        "url": "./schemas/review-policy.schema.json"
+      }
+    ],
+    "chatParticipants": [
+      {
+        "id": "engineer.engineer",
+        "name": "engineer",
+        "fullName": "Engineer",
+        "description": "Bring engineering context and judgment to Copilot",
+        "isSticky": true,
+        "commands": [
+          {
+            "name": "reviewPr",
+            "description": "Review a GitHub pull request"
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/vscode": "^1.95.0",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.10"
+  }
+}
